@@ -3,6 +3,22 @@
 A calm, private journaling app for Windows and Linux. Everything stays on your
 computer — no account, no server, no internet needed after installation.
 
+## Install on Windows
+
+Open PowerShell and run:
+
+```powershell
+irm https://raw.githubusercontent.com/skybridggeek/serene-journal/main/install.ps1 | iex
+```
+
+That downloads the ready-made installer for the latest release and installs
+Serene Journal for your user. Nothing needs to be cloned or built, and no
+developer tools are required.
+
+Prefer to download the installer yourself? Grab
+`serene-journal-windows-x64-setup.exe` from the
+[latest release](https://github.com/skybridggeek/serene-journal/releases/latest).
+
 ## Install on Linux
 
 From a checkout:
@@ -85,6 +101,10 @@ npm run tauri dev        # run in development
 npm run tauri build      # produce installers in src-tauri/target/release/bundle
 npm run tauri build -- --no-bundle  # produce just the release binary
 ```
+
+Pushing a version tag such as `v0.1.0` runs the Windows release workflow and
+attaches the NSIS installer to that GitHub release. `install.ps1` is the
+one-line PowerShell installer that fetches it.
 
 Project layout:
 
