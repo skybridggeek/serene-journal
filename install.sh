@@ -46,7 +46,11 @@ source_path="${BASH_SOURCE[0]:-}"
 if [[ -n "$source_path" && -f "$source_path" ]]; then
     root="$(cd "$(dirname "$source_path")" && pwd)"
 else
-    cleanup="$(mktemp -d)"
+    # Build on disk-backed storage: /tmp is a small RAM-backed tmpfs on many
+    # Linux systems, too small for a Rust/Tauri release build.
+    cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}"
+    mkdir -p "$cache_dir"
+    cleanup="$(mktemp -d "$cache_dir/$name-install.XXXXXX")"
     trap 'rm -rf "$cleanup"' EXIT
     echo "Cloning $display_name..."
     git clone --depth 1 "$repo_url" "$cleanup/repo" >/dev/null
