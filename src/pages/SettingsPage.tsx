@@ -277,7 +277,7 @@ export function SettingsPage({
           Turns off sliding and scaling animations, keeping instant state
           changes. It starts from your system's motion preference, but your
           choice here always wins — uncheck it to see the animations even if
-          Windows has them disabled.
+          your system has them disabled.
         </p>
 
         <div className="card preview-card">

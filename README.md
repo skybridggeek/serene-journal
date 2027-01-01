@@ -1,7 +1,26 @@
 # Serene Journal 🪶
 
-A calm, private journaling app for Windows. Everything stays on your computer —
-no account, no server, no internet needed after installation.
+A calm, private journaling app for Windows and Linux. Everything stays on your
+computer — no account, no server, no internet needed after installation.
+
+## Install on Linux
+
+From a checkout:
+
+```bash
+./install.sh
+```
+
+Or directly:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skybridggeek/serene-journal/main/install.sh | bash
+```
+
+The installer builds the release binary, puts it in `~/.local/bin/serene-journal`,
+and adds the launcher entry and icon. It needs Node.js, Rust, and the Tauri
+Linux dependencies; if anything is missing it prints the package names for Arch
+and Debian/Ubuntu. Remove it later with `./install.sh --uninstall`.
 
 ## Daily use
 
@@ -30,8 +49,11 @@ All fonts are bundled — they work offline. Changes apply instantly.
 ## Your data
 
 Stored only on this PC, in:
-`C:\Users\<you>\AppData\Roaming\com.mehdi.serene-journal\`
-(`journal.sqlite` database + `photos\` folder).
+
+- Linux: `~/.local/share/com.mehdi.serene-journal/`
+- Windows: `C:\Users\<you>\AppData\Roaming\com.mehdi.serene-journal\`
+
+(`journal.sqlite` database + `photos/` folder).
 
 Settings → Data gives you:
 
@@ -57,9 +79,11 @@ Stack: **Tauri 2 + React + TypeScript + Vite + SQLite (rusqlite)**, with
 app-level AES-256-GCM encryption (RustCrypto) and Argon2id key derivation.
 
 ```bash
-npm install        # once
-npm run tauri dev  # run in development
-npm run tauri build # produce Windows installer (.msi/.exe) in src-tauri/target/release/bundle
+npm install              # once
+npm run tauri dev        # run in development
+./install.sh             # build and install for the current Linux user
+npm run tauri build      # produce installers in src-tauri/target/release/bundle
+npm run tauri build -- --no-bundle  # produce just the release binary
 ```
 
 Project layout:
